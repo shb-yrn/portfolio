@@ -1762,6 +1762,9 @@ main{
   gap: 11px;
   margin: 0 0 3rem;
 }
+.services_section_body_service ul {
+  flex-grow: 1;
+}
 .services_section_body_service ul li, .course_section_body_details ul li {
   list-style: none;
   position: relative;
