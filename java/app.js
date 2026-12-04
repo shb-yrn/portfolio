@@ -404,7 +404,7 @@ const cer_infos = [
     year: "1405",
     desc: "دوره فوق حرفه ای مدیریت محصول از رهنما کالج مدرسین این دوره جلیل علیزاده مدیر محصول دیجی پی و اوکالا و اسنپ هستند",
     url: "#",
-    imgUrl: "",
+    imgUrl: "images/certificate/Product_Management.webp",
   },
   {
     title: "مهندسی سیستم cappella",
