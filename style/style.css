@@ -974,6 +974,7 @@ main{
   padding: 0;
   margin-top: auto;
   transition: gap .2s ease, color .2s ease;
+  text-decoration: none;
 }
 @media (hover: hover) {
   .proj_card_link:hover {
@@ -1813,7 +1814,7 @@ main{
   display: flex;
   flex-direction: column;
   gap: 11px;
-  margin: 0 0 3rem;
+  /* margin: 0 0 3rem; */
 }
 .services_section_body_service ul {
   flex-grow: 1;

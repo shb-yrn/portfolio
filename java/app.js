@@ -607,7 +607,9 @@ const projectModalChallenge = document.getElementById("projectModalChallenge");
 const projectModalSolution = document.getElementById("projectModalSolution");
 const projectModalResult = document.getElementById("projectModalResult");
 const projectModalTags = document.getElementById("projectModalTags");
-const projectLinks = document.querySelectorAll(".proj_card_link");
+const projectLinks = document.querySelectorAll(
+  ".projects_grid .proj_card_link"
+);
 
 function openProjectModal(index) {
   const proj = projectsData[index];
