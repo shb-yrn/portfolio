@@ -3,9 +3,9 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const { name, email, topic, message } = req.body;
+  const { name, email, phone, topic, message } = req.body;
 
-  if (!name || !email || !message) {
+  if (!email || !message || (!name && !phone)) {
     return res.status(400).json({ ok: false, error: 'فیلدهای ضروری خالی هستند.' });
   }
 
@@ -20,7 +20,8 @@ export default async function handler(req, res) {
   const text = `
   topic : ${topic}
 
-  name : ${name}
+  name : ${name || '-'}
+  phone : ${phone || '-'}
   email : ${email}
 
   text : 

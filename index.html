@@ -1029,7 +1029,7 @@ Industrial Software
                 <span>سازمان آموزش فنی و حرفه ای کشور</span>
                 <span>تایید شده</span>
               </div>
-              <h3 class="cel_heading">پداگوژی عمومی</h3>
+              <h3 class="cel_heading">روش‌ها و فنون تدریس</h3>
               <div class="cer_footer">
                 <span>1394</span>
 
@@ -1350,6 +1350,7 @@ Industrial Software
               </ul>
               <a href="#contactUs" class="btn btn_services">درخواست این پلن</a>
             </div>
+            
             <div class="services_section_body_service">
               <!-- <div class="jira_offer_badge">تخفیف ویژه</div> -->
               <h3>سامانه حضور و غیاب کارکنان</h3>
@@ -1370,7 +1371,8 @@ Industrial Software
                 <li>نسخه ی PWA نصب روی IOS و Android</li>
                 <li>امکان تعریف و یا تغییر ساختار سازمانی</li>
               </ul>
-              <a href="https://misaqyarian.com" target="_blank" class="btn btn_services">مشاهده دمو</a>
+              <!-- <a href="https://misaqyarian.com" target="_blank" class="btn btn_services">مشاهده دمو</a> -->
+              <a href="#contactUs" class="btn btn_services">درخواست این پلن</a>
             </div>
           </div>
         </div>
@@ -1472,6 +1474,44 @@ Industrial Software
       </div>
     </section>
   </main>
+
+
+  <div class="modal_overlay" id="orderModalOverlay">
+    <div class="modal_box order_modal_box">
+      <button class="modal_close" id="orderModalClose">✕</button>
+      <h3 class="order_modal_title">ثبت درخواست</h3>
+      <p class="modal_desc">
+        اطلاعات خود را وارد کنید تا در اسرع وقت با شما تماس بگیرم.
+      </p>
+
+      <form action="#" class="contact_us_form" id="orderForm" novalidate>
+        <div class="input_topic_form">
+          <label for="orderTopicForm">موضوع</label>
+          <input type="text" id="orderTopicForm" disabled />
+        </div>
+
+        <div class="input_phone_form">
+          <label for="orderPhoneForm">شماره تماس</label>
+          <input type="tel" id="orderPhoneForm" placeholder="09123456789" />
+        </div>
+
+        <div class="input_email_form">
+          <label for="orderEmailForm">ایمیل</label>
+          <input type="email" id="orderEmailForm" placeholder="email@example.com" />
+        </div>
+
+        <div class="textarea_message_form">
+          <label for="orderMessageForm">پیام شما</label>
+          <textarea id="orderMessageForm" placeholder="توضیحات درخواست خود را بنویسید..."></textarea>
+        </div>
+
+        <div class="contact_us_btn">
+          <button>ارسال درخواست</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
 
   <footer>
     <section class="contact_us_section" id="contactUs">
@@ -1601,7 +1641,7 @@ Industrial Software
             </div>
           </div>
 
-          <form action="#" class="contact_us_form" data-reveal="form" novalidate>
+          <form action="#" class="contact_us_form contactUsForm" data-reveal="form" novalidate>
             <div class="input_name_form">
               <label for="inputNameForm">نام شما</label>
               <input type="text" id="inputNameForm" placeholder="علی" />

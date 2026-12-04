@@ -716,7 +716,7 @@ function fallbackCopy(text, onSuccess) {
 }
 
 document
-  .querySelector(".contact_us_form")
+  .querySelector(".contactUsForm")
   .addEventListener("submit", async function (e) {
     e.preventDefault();
 
@@ -757,3 +757,104 @@ document
       submitBtn.textContent = "ارسال پیام";
     }
   });
+
+
+
+  // Order modal (courses, services, jira plans)
+const orderModalOverlay = document.getElementById("orderModalOverlay");
+const orderModalClose = document.getElementById("orderModalClose");
+const orderForm = document.getElementById("orderForm");
+const orderTopicInput = document.getElementById("orderTopicForm");
+const orderPhoneInput = document.getElementById("orderPhoneForm");
+const orderEmailInput = document.getElementById("orderEmailForm");
+const orderMessageInput = document.getElementById("orderMessageForm");
+const orderButtons = document.querySelectorAll(
+  '.jira_plan_card .btn_services, .course_card .btn_services, .services_section_body_service .btn_services[href="#contactUs"]',
+);
+
+function normalizeDigits(str) {
+  return str
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
+function openOrderModal(title) {
+  orderTopicInput.value = title;
+  orderModalOverlay.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+function closeOrderModal() {
+  orderModalOverlay.classList.remove("active");
+  document.body.style.overflow = "auto";
+}
+
+orderButtons.forEach((btn) => {
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    const card = btn.closest(
+      ".jira_plan_card, .course_card, .services_section_body_service",
+    );
+    const title = card.querySelector("h3").textContent.trim();
+    openOrderModal(title);
+  });
+});
+
+orderModalClose.addEventListener("click", closeOrderModal);
+orderModalOverlay.addEventListener("click", (e) => {
+  if (e.target === orderModalOverlay) closeOrderModal();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeOrderModal();
+});
+
+orderForm.addEventListener("submit", async function (e) {
+  e.preventDefault();
+
+  const submitBtn = e.target.querySelector("button");
+  const topic = orderTopicInput.value.trim();
+  const phone = normalizeDigits(orderPhoneInput.value.trim()).replace(/[\s-]/g, "");
+  const email = orderEmailInput.value.trim();
+  const message = orderMessageInput.value.trim();
+
+  if (!phone || !email || !message) {
+    alert("لطفاً همه فیلدها را پر کنید.");
+    return;
+  }
+
+  if (!/^(\+98|0098|98|0)?9\d{9}$/.test(phone)) {
+    alert("شماره موبایل معتبر نیست.");
+    return;
+  }
+
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert("ایمیل معتبر نیست.");
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "در حال ارسال...";
+
+  try {
+    const res = await fetch("/api/send-message", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ topic, phone, email, message }),
+    });
+
+    const data = await res.json();
+
+    if (data.ok) {
+      alert("درخواست شما با موفقیت ارسال شد!");
+      orderForm.reset();
+      closeOrderModal();
+    } else {
+      alert("خطا در ارسال پیام. دوباره تلاش کنید.");
+    }
+  } catch (err) {
+    console.error(err);
+    alert("خطا در ارتباط با سرور.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "ارسال درخواست";
+  }
+});
