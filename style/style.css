@@ -2001,9 +2001,9 @@ main{
   display: inline-block;
   background: var(--color-gradient-cta);
   color: #000;
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 4px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 3px 18px 0px 18px;
   border-radius: 999px;
   border: 1px solid rgba(220, 38, 38, 0.3);
   white-space: nowrap;
