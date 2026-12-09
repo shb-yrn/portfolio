@@ -1044,7 +1044,7 @@ main{
 /* certificate section */
 
 .certificate_container{
-  width: 100%;
+  width: 100vw;
   max-width: 1060px;
 }
 
@@ -1065,7 +1065,7 @@ main{
 
 .cer_cards{
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));;
   gap: 18px;
 }
 
@@ -1122,6 +1122,7 @@ main{
   padding: 4px 10px;
   display: flex;
   align-items: center;
+  white-space: nowrap;
   gap: 5px;
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
@@ -1426,9 +1427,15 @@ main{
 
 /* article section */
 
+.article_container{
+  width: 100vw;
+  max-width: 1060px;
+}
+
 .papers_section_header {
   text-align: center;
   margin-bottom: 3rem;
+  padding: 0 1rem;
 }
 .papers_section_header h2 {
   font-size: var(--fs-h2);

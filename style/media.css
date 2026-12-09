@@ -175,7 +175,7 @@
   }
 
   .paper_item {
-    padding: 20px 16px;
+    padding: 20px 2vw;
   }
   .paper_item_right {
     gap: 12px;
@@ -237,6 +237,16 @@
   .footer_social_mobile .location{
     grid-column: auto;
     /* justify-self: auto; */
+  }
+}
+
+@media (max-width: 500px) {
+  .papers_footer {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    justify-content: unset;
+    gap: 1rem;
   }
 }
 
