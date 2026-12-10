@@ -482,6 +482,7 @@ main{
   font-size: var(--fs-paragraph);
   margin: 0 0 2rem;
   word-spacing: 1px;
+  text-align: justify;
 }
 
 .btn {
@@ -597,6 +598,7 @@ main{
   color: var(--color-B5C0DA);
   font-size: var(--fs-paragraph);
   max-width: 35rem;
+  text-align: justify;
 }
 
 .about_me_stats{
@@ -666,6 +668,7 @@ main{
   justify-self: center;
   gap: 1.3rem;
   text-align: center;
+  text-align: justify;
 }
 .skills_section_right h2 {
   font-size: var(--fs-h2);
